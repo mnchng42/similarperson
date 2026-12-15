@@ -1,0 +1,6 @@
+{
+  "name": "페이스 미러 — 닮은꼴 분석 스튜디오",
+  "description": "얼굴 사진을 업로드하면 이목구비와 인상을 분석해 가장 닮은 유명인, 동물상, 분위기 리포트를 알려주는 웹사이트",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
