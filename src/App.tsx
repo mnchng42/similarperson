@@ -12,6 +12,7 @@ import {
   type PreparedImage,
 } from './utils/image';
 
+const API_BASE_URL = 'https://similarperson.onrender.com';
 const HISTORY_STORAGE_KEY = 'facemirror_history_v1';
 const MAX_HISTORY_ITEMS = 6;
 
@@ -78,7 +79,7 @@ export default function App() {
 
     try {
       // 1단계: 얼굴 유무 빠른 확인 후 얼굴이 없으면 즉시 분석 취소
-      const checkRes = await fetch('/api/check-face', {
+      const checkRes = await fetch(`${API_BASE_URL}/api/check-face`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
@@ -123,7 +124,7 @@ export default function App() {
       }
 
       // 2단계: 전체 닮은꼴 및 비율 정밀 분석
-      const response = await fetch('/api/analyze-face', {
+      const response = await fetch(`${API_BASE_URL}/api/analyze-face`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
